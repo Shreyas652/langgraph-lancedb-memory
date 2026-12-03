@@ -1,5 +1,27 @@
 # LangGraph + LanceDB long-term memory
 
+[![Offline tests](https://github.com/Shreyas652/langgraph-lancedb-memory/actions/workflows/ci.yml/badge.svg)](https://github.com/Shreyas652/langgraph-lancedb-memory/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Long-term memory for LangGraph agents, stored in embedded LanceDB.** Each
+user's memories live in one local table with vector, full-text and hybrid
+search. No database server is needed. On LongMemEval-S, answer accuracy rose
+from 6.2% without memory to 70.2% with it.
+
+Try it without an API key:
+
+```sh
+uv sync --locked
+uv run python -m agent_memory.cli chat --user alice --demo
+```
+
+Type `I live in Denver.`, then `/quit`. Start the chat again with the same user
+and ask `Where do I live?`. The first launch downloads a small embedding model.
+
+[Quickstart](#quickstart) · [Evaluation report](evals/quality_and_scale.md) ·
+[Good first issues](https://github.com/Shreyas652/langgraph-lancedb-memory/labels/good%20first%20issue) ·
+[Contributing](CONTRIBUTING.md)
+
 ## Headline result
 
 On all **500 LongMemEval-S cleaned questions**, retrieved session memory raised
